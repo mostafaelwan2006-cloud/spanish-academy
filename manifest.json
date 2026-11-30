@@ -1,1 +1,25 @@
-{"name":"Spanish Academy","short_name":"Spanish Academy","start_url":"./index.html","display":"standalone","background_color":"#f6f8f5","theme_color":"#155e52","description":"A flexible Spanish learning journey from A0 to B2."}
+
+{
+  "name": "Spanish Academy",
+  "short_name": "Spanish Academy",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f5",
+  "theme_color": "#155e52",
+  "description": "A flexible Spanish learning journey from A0 to B2.",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
