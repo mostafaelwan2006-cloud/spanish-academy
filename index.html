@@ -43,4 +43,4 @@ function enableReminder(){if(!('Notification' in window)){alert('Notifications a
 // More accurate streak: consecutive calendar days, rather than incrementing on every new date.
 const originalMarkSession=markSession;markSession=function(){let today=new Date();let key=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();if(state.lastStudy!==key){let prev=new Date(today);prev.setDate(prev.getDate()-1);let prevKey=prev.getFullYear()+'-'+(prev.getMonth()+1)+'-'+prev.getDate();state.streak=state.lastStudy===prevKey?(state.streak||0)+1:1;state.sessions=(state.sessions||0)+1;state.lastStudy=key;save()}};
 if(state.speakingDraft){let pa=document.getElementById('practiceAnswer');if(pa)pa.value=state.speakingDraft}
-</script><script type="module" src="./firebase-sinc.js"></script></body></html>
+</script><script type="module" src="./firebase-sync.js"></script></body></html>
