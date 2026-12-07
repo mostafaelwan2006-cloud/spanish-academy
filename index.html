@@ -37,7 +37,21 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 navItems.push(['speaking','🎙️','Speak']);renderNav();
 function speakText(){if(!('speechSynthesis' in window)){alert('Speech synthesis is not supported in this browser.');return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(document.getElementById('speechText').value);u.lang='es-ES';u.rate=.82;speechSynthesis.speak(u)}function stopSpeech(){if('speechSynthesis' in window)speechSynthesis.cancel()}
 let recognition=null;function startRecognition(){let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert('Speech recognition is not available in this browser. Try Chrome.');return;}recognition=new SR();recognition.lang='es-ES';recognition.interimResults=true;recognition.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;let box=document.getElementById('recognitionResult');box.style.display='block';box.textContent=t};recognition.onerror=e=>alert('Speech recognition error: '+e.error);recognition.start()}function stopRecognition(){if(recognition)recognition.stop()}
-function saveSpeaking(){state.speakingDraft=document.getElementById('practiceAnswer').value;state.done.speakingPractice=!!state.speakingDraft.trim();save();alert('Practice saved on this device.')}
+
+
+function saveSpeaking(){
+  state.speakingDraft=document.getElementById('practiceAnswer').value;
+  state.done.speakingPractice=!!state.speakingDraft.trim();
+  state.done.speaking=state.done.speakingPractice;
+
+  const homeworkComplete=tasks.every((_,i)=>state.tasks[i]);
+  state.done.lesson1=!!(homeworkComplete && state.done.test1 && state.done.speaking);
+
+  save();
+  if(typeof selectLevel==='function') selectLevel(selectedLevel);
+  alert(state.done.lesson1 ? 'Lesson 1 completed! Lesson 2 is unlocked.' : 'Speaking practice saved!');
+}
+
 function importData(){document.getElementById('backupFile').click()}function readBackup(event){let f=event.target.files[0];if(!f)return;let reader=new FileReader();reader.onload=()=>{try{let d=JSON.parse(reader.result);if(!d||typeof d!=='object')throw 0;state=d;save();renderTasks();renderStats();alert('Backup restored.');}catch(e){alert('Could not read this backup file.')} };reader.readAsText(f)}
 function enableReminder(){if(!('Notification' in window)){alert('Notifications are not supported in this browser.');return;}Notification.requestPermission().then(p=>{if(p==='granted'){state.remindersEnabled=true;save();new Notification('Spanish Academy',{body:'Reminder enabled. Keep your Spanish journey going!'})}else alert('Notification permission was not granted. You can change it in browser settings.');});}
 // More accurate streak: consecutive calendar days, rather than incrementing on every new date.
